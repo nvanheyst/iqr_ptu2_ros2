@@ -9,8 +9,8 @@
 IQR第四代云台ROS2驱动，[在线手册](http://doc.iquotient-robotics.com/pan_tilt_unit_user_manual/)。
 
 ## 环境要求
-- Ubuntu 22.04
-- ROS Humble
+- Ubuntu 24.04
+- ROS2 Jazzy
 
 ## 安装与编译
 创建ROS工作空间
@@ -20,7 +20,7 @@ cd ~/ros2_ws/src
 ```
 克隆代码并编译
 ```shell
-git clone -b humble-devel https://github.com/I-Quotient-Robotics/pan_tilt_ros.git
+git clone -b jazzy-devel https://github.com/I-Quotient-Robotics/pan_tilt_ros.git
 cd ..
 colcon build --symlink-install
 ```
@@ -33,6 +33,8 @@ source ~/.bashrc
 ```shell
 cd ros2_ws/src/pan_tilt_ros/pan_tilt_bringup/config/
 sudo cp ./56-pan-tilt.rules /etc/udev/rules.d/
+sudo udevadm control --reload-rules
+sudo udevadm trigger
 ```
 **注意：添加串口rules文件后，需要重新插拔USB线使之生效。**
 
